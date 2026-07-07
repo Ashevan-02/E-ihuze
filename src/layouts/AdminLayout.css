@@ -1,0 +1,193 @@
+.alayout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---------- Sidebar ---------- */
+.asidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.asidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.asidebar-logo { display: flex; align-items: center; gap: 0.5rem; }
+.asidebar-logo-img { height: 28px; }
+.asidebar-wordmark { font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.asidebar-close { display: none; color: var(--text-2); }
+
+.asidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+}
+
+.anav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.58rem 0.8rem;
+  border-radius: 9px;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.anav-item:hover { background: var(--bg-hover); }
+.anav-active { background: var(--green); color: #fff; }
+.anav-active:hover { background: var(--green); }
+
+.asidebar-backdrop { display: none; }
+
+/* ---------- Main / Topbar ---------- */
+.amain { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.atopbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  flex-wrap: wrap;
+}
+
+.ahamburger { display: none; color: var(--text); }
+
+.atopbar-titles { flex: 1; min-width: 0; }
+.awelcome { font-size: 0.8rem; color: var(--text-3); margin-bottom: 0.1rem; }
+.atopbar-titles h1 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 0.1rem; }
+.asubtitle { font-size: 0.82rem; color: var(--text-3); }
+
+.atopbar-actions { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+
+.aicon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text-2);
+  position: relative;
+}
+.aicon-btn:hover { background: var(--bg-hover); }
+
+.abell-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #EF4444;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auser-menu { position: relative; }
+.auser-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+}
+.auser-badge:hover { background: var(--bg-hover); }
+
+.auser-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.auser-info { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
+.auser-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.auser-role { font-size: 0.7rem; color: var(--text-3); }
+
+.auser-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 170px;
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 40;
+}
+.adropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  width: 100%;
+  text-align: left;
+}
+.adropdown-item:hover { background: var(--bg-hover); }
+.adropdown-divider { border: none; border-top: 1px solid var(--border-soft); margin: 0.35rem 0; }
+.adropdown-logout { color: #EF4444; }
+
+.acontent { flex: 1; padding: 1.75rem; min-width: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .asidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  .asidebar-open { transform: translateX(0); }
+  .asidebar-close { display: flex; }
+  .ahamburger { display: flex; }
+  .asidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 50;
+  }
+}
+
+@media (max-width: 768px) {
+  .atopbar { padding: 1rem; gap: 0.6rem; }
+  .atopbar-titles h1 { font-size: 1.05rem; }
+  .asubtitle, .awelcome { display: none; }
+  .auser-info { display: none; }
+  .acontent { padding: 1.1rem; }
+}

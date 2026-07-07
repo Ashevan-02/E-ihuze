@@ -1,0 +1,75 @@
+.services-ticker-section {
+  padding: 20px 0;
+  margin-top: 60px; /* Detach from Hero */
+  margin-bottom: 40px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticker-track-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+  overflow-x: auto; /* Allow horizontal scrolling on very small screens if needed */
+  scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+.ticker-track-wrapper::-webkit-scrollbar {
+  display: none; /* Hide scrollbar Chrome/Safari */
+}
+
+.ticker-track-continuous {
+  display: flex;
+  flex-wrap: nowrap; /* Force one line */
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: max-content; /* Ensure items don't squish too much */
+}
+
+.ticker-item {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.ticker-item:hover {
+  color: var(--green-mid);
+  transform: scale(1.05);
+}
+
+.ticker-separator {
+  color: var(--green-glow);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .ticker-track-continuous {
+    justify-content: flex-start;
+    padding-bottom: 8px; /* Space for scrollbar if visible */
+  }
+  .ticker-item {
+    font-size: 0.75rem;
+  }
+  .ticker-separator {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ticker-track-continuous {
+    gap: 10px;
+  }
+  .ticker-item {
+    font-size: 0.7rem;
+  }
+}

@@ -1,0 +1,48 @@
+.asettings-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+.aform-group-label { font-weight: 600; color: var(--text); }
+
+.atoggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.atoggle-row:last-child { border-bottom: none; }
+
+.atoggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.atoggle-switch input { opacity: 0; width: 0; height: 0; }
+.atoggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+.atoggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+.atoggle-switch input:checked + .atoggle-slider { background: var(--green); }
+.atoggle-switch input:checked + .atoggle-slider::before { transform: translateX(18px); }

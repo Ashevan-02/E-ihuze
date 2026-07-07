@@ -1,0 +1,162 @@
+.chome-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.chome-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  padding: 2.5rem;
+  color: #fff;
+}
+
+.chome-hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+.chome-hero-text h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 0.75rem; }
+.chome-hero-text h1 .text-gradient { background-image: linear-gradient(to right, #fff, #d9ffe8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.chome-hero-text p { font-size: 0.95rem; opacity: 0.92; max-width: 420px; }
+
+.chome-search-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 1.25rem;
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.chome-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.chome-tab {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.chome-tab-active { background: var(--green); color: #fff; }
+
+.chome-filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+.chome-search-btn { width: 100%; margin-top: 0.5rem; }
+
+.chome-matched-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.chome-matched-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0.9rem;
+  overflow: hidden;
+}
+.chome-matched-thumb {
+  width: calc(100% + 1.8rem);
+  margin: -0.9rem -0.9rem 0.7rem;
+  height: 110px;
+}
+
+.chome-section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.chome-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+.chome-category-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  color: var(--text-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+.chome-category-btn:hover { background: var(--bg-hover); }
+.chome-category-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--stat-green-bg);
+  color: var(--stat-green-fg);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+.chome-category-icon-photo svg { color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)); }
+.chome-category-btn:hover .chome-category-icon { transform: scale(1.08); }
+
+.chome-trust-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.chome-trust-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--green-mid);
+}
+.chome-trust-card .clist-name { color: var(--text); }
+
+.chome-vendor-upsell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg-subtle);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  flex-wrap: wrap;
+}
+.chome-vendor-upsell h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+.chome-vendor-upsell p { font-size: 0.85rem; color: var(--text-3); }
+
+@media (max-width: 1024px) {
+  .chome-hero { grid-template-columns: 1fr; }
+  .chome-section-grid { grid-template-columns: 1fr; }
+  .chome-trust-row { grid-template-columns: repeat(2, 1fr); }
+  .chome-category-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .chome-hero { padding: 1.5rem; }
+  .chome-hero-text h1 { font-size: 1.5rem; }
+  .chome-filter-grid { grid-template-columns: 1fr; }
+  .chome-category-grid { grid-template-columns: repeat(2, 1fr); }
+  .chome-trust-row { grid-template-columns: 1fr; }
+}

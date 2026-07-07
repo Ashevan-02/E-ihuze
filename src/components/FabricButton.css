@@ -1,0 +1,32 @@
+.btn-fabric {
+  position: relative;
+  overflow: hidden;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  padding: 1.2rem 2.8rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  /* Apply fabric filter */
+  filter: url('#fabricNoise');
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow:
+    inset 0px 4px 6px rgba(255,255,255,0.25),
+    inset 0px -4px 6px rgba(0,0,0,0.2),
+    0px 6px 15px rgba(0,135,62,0.4);
+}
+
+.btn-fabric:hover {
+  transform: scale(1.06);
+  box-shadow:
+    inset 0px 8px 12px rgba(255,255,255,0.35),
+    inset 0px -8px 12px rgba(0,0,0,0.3),
+    0px 20px 30px rgba(0,135,62,0.6);
+}
+
+.btn-fabric:active {
+  transform: scale(0.98);
+}

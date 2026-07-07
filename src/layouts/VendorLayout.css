@@ -1,0 +1,292 @@
+.vlayout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---------- Sidebar ---------- */
+.vsidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.vsidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.vsidebar-logo-img { height: 34px; }
+.vsidebar-close { display: none; color: var(--text-2); }
+
+.vsidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.vnav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.vnav-item:hover { background: var(--bg-hover); }
+
+.vnav-active {
+  background: var(--green);
+  color: #fff;
+}
+.vnav-active:hover { background: var(--green); }
+
+.vnav-badge {
+  margin-left: auto;
+  background: var(--green-bright);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  min-width: 18px;
+  text-align: center;
+}
+.vnav-active .vnav-badge { background: rgba(255,255,255,0.25); }
+
+.vsidebar-promo {
+  margin-top: 1rem;
+  background-size: cover;
+  background-position: center;
+  border-radius: 14px;
+  padding: 1rem;
+  color: #fff;
+  text-align: left;
+}
+.vpromo-illustration {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+.vpromo-title { font-size: 0.85rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.25rem; }
+.vpromo-sub { font-size: 0.72rem; opacity: 0.9; margin-bottom: 0.75rem; line-height: 1.4; }
+.vpromo-btn {
+  width: 100%;
+  background: #fff;
+  color: var(--green);
+  font-size: 0.82rem;
+  padding: 0.5rem;
+}
+.vpromo-btn:hover { background: #fff; transform: none; box-shadow: none; opacity: 0.92; }
+
+.vsidebar-help {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text-3);
+  text-align: center;
+}
+.vsidebar-help a { color: var(--green-mid); font-weight: 600; }
+
+.vsidebar-backdrop {
+  display: none;
+}
+
+/* ---------- Main / Topbar ---------- */
+.vmain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vtopbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  flex-wrap: wrap;
+}
+
+.vhamburger {
+  display: none;
+  color: var(--text);
+}
+
+.vtopbar-titles { flex: 1; min-width: 0; }
+.vtopbar-titles h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.15rem;
+}
+.vtopbar-titles p {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+.vtopbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.vpill-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.vpill-btn:hover { background: var(--bg-hover); }
+.vpill-btn:disabled { opacity: 0.5; cursor: default; }
+
+.vicon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text-2);
+  position: relative;
+}
+.vicon-btn:hover { background: var(--bg-hover); }
+
+.vbell-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #EF4444;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vuser-menu { position: relative; }
+.vuser-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+}
+.vuser-badge:hover { background: var(--bg-hover); }
+
+.vuser-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.vuser-info { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
+.vuser-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.vuser-role { font-size: 0.7rem; color: var(--text-3); }
+
+.vuser-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 190px;
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 40;
+}
+.vdropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  width: 100%;
+  text-align: left;
+}
+.vdropdown-item:hover { background: var(--bg-hover); }
+.vdropdown-divider { border: none; border-top: 1px solid var(--border-soft); margin: 0.35rem 0; }
+.vdropdown-logout { color: #EF4444; }
+
+.vcontent {
+  flex: 1;
+  padding: 1.75rem;
+  min-width: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .vsidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  .vsidebar-open { transform: translateX(0); }
+  .vsidebar-close { display: flex; }
+  .vhamburger { display: flex; }
+  .vsidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 50;
+  }
+}
+
+@media (max-width: 768px) {
+  .vtopbar { padding: 1rem; gap: 0.6rem; }
+  .vtopbar-titles h1 { font-size: 1.1rem; }
+  .vtopbar-titles p { display: none; }
+  .vpill-text { display: none; }
+  .vpill-btn { padding: 0.5rem; }
+  .vuser-info { display: none; }
+  .vcontent { padding: 1.1rem; }
+}

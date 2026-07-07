@@ -1,0 +1,79 @@
+.vfree-filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.vfree-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-3);
+  flex: 1;
+  min-width: 200px;
+}
+.vfree-search input { border: none; background: none; outline: none; color: var(--text); width: 100%; font-size: 0.87rem; }
+.vfree-filters select {
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.vfree-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.vfree-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.vfree-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.vfree-photo {
+  width: 100%;
+  aspect-ratio: 1.1;
+  position: relative;
+  overflow: hidden;
+}
+.vfree-owner-avatar {
+  position: absolute;
+  left: 10px;
+  bottom: -18px;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.vfree-card:hover .vfree-photo img.img-thumb { transform: scale(1.05); }
+.vfree-photo img.img-thumb { transition: transform 0.3s ease; }
+
+.vfree-body { padding: 1.6rem 0.9rem 0.9rem; }
+.vfree-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.vfree-category { font-size: 0.78rem; color: var(--text-3); margin-bottom: 0.3rem; }
+.vfree-location { display: flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--text-3); margin-bottom: 0.3rem; }
+.vfree-rating { display: flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; color: #F59E0B; margin-bottom: 0.3rem; }
+.vfree-price { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; }
+.vfree-btn { width: 100%; font-size: 0.82rem; padding: 0.5rem; }
+
+@media (max-width: 1024px) {
+  .vfree-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .vfree-grid { grid-template-columns: 1fr; }
+}

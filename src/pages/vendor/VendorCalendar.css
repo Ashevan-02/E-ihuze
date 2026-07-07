@@ -1,0 +1,57 @@
+.vcal-nav { display: flex; gap: 0.4rem; }
+.vcal-nav button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--text-2);
+}
+.vcal-nav button:hover { background: var(--bg-hover); }
+
+.vcal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 0.5rem;
+}
+
+.vcal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.vcal-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.vcal-cell-active { cursor: pointer; background: var(--bg-subtle); }
+.vcal-cell-active:hover { background: var(--bg-hover); }
+.vcal-has-events { font-weight: 700; color: var(--green-mid); }
+.vcal-selected { outline: 2px solid var(--green); }
+
+.vcal-dot {
+  position: absolute;
+  bottom: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green-bright);
+}
+
+@media (max-width: 480px) {
+  .vcal-cell { font-size: 0.72rem; }
+}
